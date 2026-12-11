@@ -19,6 +19,15 @@ known limits. This file describes only the platform and how to use it. The table
 |---|---|
 | [`informix/`](informix/) | [informix/NOTES.md](informix/NOTES.md) |
 
+> **Disclaimer:** The information presented in this repository is intended for technical education and
+> demonstration purposes only and reflects the author's understanding and experience. The implementation
+> described is an illustrative extension of IBM Informix capabilities and should not be interpreted as an
+> officially supported IBM product feature, roadmap commitment, or announcement of future functionality.
+> Any examples, performance observations, or implementation results are specific to the environment in
+> which they were evaluated and may vary. Readers should independently assess compatibility, security,
+> performance, and suitability before considering use in production environments. Official IBM product
+> documentation, licensing terms, and support policies take precedence.
+
 ---
 
 ## Contents
