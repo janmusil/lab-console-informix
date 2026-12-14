@@ -341,17 +341,174 @@
             border-bottom: 1px solid var(--border);
         }
 
+        .lab-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
         .lab-title {
             font-size: calc(13.5px * var(--lab-scale, 1));
             font-weight: 700;
             color: #fff;
+        }
+
+        .lab-details-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .lab-details-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(120, 169, 255, 0.12);
+            color: #78a9ff;
+            border: 1px solid rgba(120, 169, 255, 0.3);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: calc(10.5px * var(--lab-scale, 1));
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .lab-details-btn:hover,
+        .lab-details-container:hover .lab-details-btn {
+            background: rgba(120, 169, 255, 0.25);
+            border-color: #78a9ff;
+            color: #fff;
+        }
+
+        .lab-details-container.pinned .lab-details-btn {
+            background: #254b85;
+            border-color: #78a9ff;
+            color: #fff;
+            box-shadow: 0 0 6px rgba(120, 169, 255, 0.4);
+        }
+
+        .lab-details-popup {
+            visibility: hidden;
+            opacity: 0;
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            width: 440px;
+            max-width: 85vw;
+            max-height: 480px;
+            overflow-y: auto;
+            background: #252d3d;
+            border: 1px solid #4a6288;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(120, 169, 255, 0.25);
+            border-radius: 6px;
+            padding: 12px 14px;
+            z-index: 1000;
+            transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+            transform: translateY(-4px);
+            pointer-events: none;
+            color: #d6dae4;
+            font-size: calc(11px * var(--lab-scale, 1));
+            line-height: 1.55;
+            text-align: left;
+        }
+
+        .lab-details-container:not(.dismissed):hover .lab-details-popup,
+        .lab-details-container.pinned .lab-details-popup {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .lab-details-container.dismissed .lab-details-popup {
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        .lab-details-popup .popup-title {
+            font-size: calc(12px * var(--lab-scale, 1));
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #3b4d6b;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .popup-close-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #b0c4de;
+            font-size: 13px;
+            cursor: pointer;
+            padding: 2px 7px;
+            border-radius: 3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+            line-height: 1;
+            margin-left: auto;
+        }
+
+        .popup-close-btn:hover {
+            color: #ffffff;
+            background: rgba(218, 30, 40, 0.8);
+            border-color: #da1e28;
+        }
+
+        .lab-details-popup .popup-body {
+            color: #d6dae4;
+        }
+
+        .lab-details-popup .popup-body strong {
+            color: #ffffff;
+        }
+
+        .lab-details-popup .popup-body code {
+            background-color: rgba(0, 0, 0, 0.35);
+            color: #93bbf8;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-family: var(--font-mono);
+            font-size: 0.92em;
+            border: 1px solid rgba(120, 169, 255, 0.25);
+        }
+
+        .lab-details-popup .popup-body ul {
+            margin: 6px 0 6px 16px;
+            padding: 0;
+        }
+
+        .lab-details-popup .popup-body li {
             margin-bottom: 4px;
         }
 
         .lab-desc {
             font-size: calc(11px * var(--lab-scale, 1));
-            color: var(--text-secondary);
-            line-height: 1.4;
+            color: #b8bac2;
+            line-height: 1.45;
+        }
+
+        .lab-desc strong {
+            color: #ffffff;
+        }
+
+        .lab-desc code {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #78a9ff;
+            padding: 1px 4px;
+            border-radius: 3px;
+            font-family: var(--font-mono);
+            font-size: 0.92em;
+            border: 1px solid rgba(120, 169, 255, 0.15);
         }
 
         /* Lab Step Card */
@@ -361,6 +518,11 @@
             border-radius: 6px;
             margin-bottom: 10px;
             padding: 10px 12px;
+            transition: border-color 0.15s ease;
+        }
+
+        .step-card:hover {
+            border-color: #4c515a;
         }
 
         .step-top {
@@ -385,17 +547,34 @@
             background-color: rgba(36, 161, 72, 0.15);
             color: #42be65;
             font-family: var(--font-mono);
+            border: 1px solid rgba(66, 190, 101, 0.2);
         }
 
         .step-expl {
             font-size: calc(11.5px * var(--lab-scale, 1));
-            color: var(--text-secondary);
-            line-height: 1.45;
+            color: #c6c8ce;
+            line-height: 1.55;
             margin-bottom: 8px;
         }
 
         .step-expl strong {
-            color: #fff;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .step-expl em {
+            color: #d0e2ff;
+            font-style: italic;
+        }
+
+        .step-expl code {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #78a9ff;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-family: var(--font-mono);
+            font-size: 0.92em;
+            border: 1px solid rgba(120, 169, 255, 0.18);
         }
 
         .cmd-chip {
@@ -1045,12 +1224,59 @@
             if (next) next.disabled = idx === labs.length - 1;
         }
 
+        function toggleDeepDive(btn, ev) {
+            if (ev) ev.stopPropagation();
+            const container = btn.closest('.lab-details-container');
+            if (!container) return;
+            const isPinned = container.classList.contains('pinned');
+            document.querySelectorAll('.lab-details-container').forEach(c => {
+                c.classList.remove('pinned');
+                c.classList.remove('dismissed');
+            });
+            if (!isPinned) {
+                container.classList.add('pinned');
+            } else {
+                container.classList.add('dismissed');
+                btn.blur();
+            }
+        }
+
+        function closeDeepDive(closeBtn, ev) {
+            if (ev) ev.stopPropagation();
+            const container = closeBtn.closest('.lab-details-container');
+            if (container) {
+                container.classList.remove('pinned');
+                container.classList.add('dismissed');
+            }
+            if (document.activeElement && container && container.contains(document.activeElement)) {
+                document.activeElement.blur();
+            }
+        }
+
+        function resetDeepDiveHover(container) {
+            if (container && !container.classList.contains('pinned')) {
+                container.classList.remove('dismissed');
+            }
+        }
+
         document.addEventListener('click', function(ev) {
             const picker = document.getElementById('labPicker');
             if (picker && !picker.contains(ev.target)) closeLabMenu();
+            if (!ev.target.closest('.lab-details-container')) {
+                document.querySelectorAll('.lab-details-container').forEach(c => {
+                    c.classList.remove('pinned');
+                    c.classList.remove('dismissed');
+                });
+            }
         });
         document.addEventListener('keydown', function(ev) {
-            if (ev.key === 'Escape') closeLabMenu();
+            if (ev.key === 'Escape') {
+                closeLabMenu();
+                document.querySelectorAll('.lab-details-container').forEach(c => {
+                    c.classList.remove('pinned');
+                    c.classList.remove('dismissed');
+                });
+            }
         });
 
         // Lab Tab Switching
@@ -1219,7 +1445,22 @@
 
                 let panelHtml = `
                     <div class="lab-header">
-                        <div class="lab-title">${lab.title}</div>
+                        <div class="lab-title-row">
+                            <div class="lab-title">${lab.title}</div>
+                            ${lab.details ? `
+                                <div class="lab-details-container" onmouseleave="resetDeepDiveHover(this)">
+                                    <button class="lab-details-btn" type="button" aria-label="Technical Deep Dive" onclick="toggleDeepDive(this, event)">
+                                        <span>ⓘ</span> Deep Dive
+                                    </button>
+                                    <div class="lab-details-popup">
+                                        <div class="popup-title">
+                                            <span>🔬 Technical Deep Dive</span>
+                                            <button class="popup-close-btn" type="button" title="Close Deep Dive" aria-label="Close" onclick="closeDeepDive(this, event)">✕</button>
+                                        </div>
+                                        <div class="popup-body">${lab.details}</div>
+                                    </div>
+                                </div>` : ''}
+                        </div>
                         ${lab.description ? `<div class="lab-desc">${lab.description}</div>` : ''}
                     </div>
                 `;
